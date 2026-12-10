@@ -1,0 +1,56 @@
+4 Question
+
+Date = 
+ADDCOLUMNS (
+    CALENDARAUTO ( 6 ),
+    "Year", "FY" & YEAR ( [Date] ) + IF ( MONTH ( [Date] ) > 6, 1 ),
+    "Quarter", "FY" & YEAR ( [Date] ) + IF ( MONTH ( [Date] ) > 6, 1 ) & " Q" & ROUNDUP ( MONTH ( EDATE ( [Date], 6 ) ) / 3, 0 ),
+    "Month", FORMAT ( [Date], "yyyy MMM" ),
+    "MonthKey", ( YEAR ( [Date] ) * 100 ) + MONTH ( [Date] ),
+    "DayOfWeek", FORMAT ( [Date], "dddd" )
+)
+
+
+Salesperson(Performance) = 'Salesperson'
+
+relationship- sales, target
+
+
+Median Price =
+MEDIAN(Sales[Unit Price])
+
+Min Price =
+MIN(Sales[Unit Price])
+
+Max Price =
+MAX(Sales[Unit Price])
+
+Orders =
+DISTINCTCOUNT(Sales[SalesOrderNumber])
+
+Order Lines =
+COUNTROWS(Sales)
+
+
+
+Target = 
+IF(
+	HASONEVALUE('Salesperson(Performance)'[Salesperson]),
+	SUM(Targets[TargetAmount])
+)
+
+Variance =
+IF(
+	HASONEVALUE('Salesperson (Performance)'[Salesperson]),
+	SUM(Sales[Sales]) - [Target]
+)
+
+Variance Margin =
+DIVIDE([Variance], [Target])
+
+
+5 Question
+
+Sales All Region =
+CALCULATE(SUM(Sales[Sales]), REMOVEFILTERS(Region))
+
