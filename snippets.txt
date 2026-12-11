@@ -1,4 +1,4 @@
-4 Question
+----4 Question
 
 Date = 
 ADDCOLUMNS (
@@ -10,11 +10,13 @@ ADDCOLUMNS (
     "DayOfWeek", FORMAT ( [Date], "dddd" )
 )
 
-
+-------------------------------------------------------------------
 Salesperson(Performance) = 'Salesperson'
 
 relationship- sales, target
 
+
+-------------------------------------------------------------------
 
 Median Price =
 MEDIAN(Sales[Unit Price])
@@ -33,6 +35,8 @@ COUNTROWS(Sales)
 
 
 
+-------------------------------------------------------------------
+
 Target = 
 IF(
 	HASONEVALUE('Salesperson(Performance)'[Salesperson]),
@@ -41,7 +45,7 @@ IF(
 
 Variance =
 IF(
-	HASONEVALUE('Salesperson (Performance)'[Salesperson]),
+	HASONEVALUE('Salesperson(Performance)'[Salesperson]),
 	SUM(Sales[Sales]) - [Target]
 )
 
@@ -49,8 +53,39 @@ Variance Margin =
 DIVIDE([Variance], [Target])
 
 
-5 Question
+-------------------------------------------------------------------
+
+----5 Question
 
 Sales All Region =
 CALCULATE(SUM(Sales[Sales]), REMOVEFILTERS(Region))
 
+
+-------------------------------------------------------------------
+
+----1 Question
+
+Table 1 - DimEmployee [Emplyee Key] [First name] [Last name] [Title]
+Table 2 -Product Detail [Product Key] [EnglishProductName] [Color] [ListPrice]
+
+Graphic 1 - Clustered Column Chart - X - SalesTerritoryKey Y - SalesAmount (Sum)
+Graphic 2 - pie chart - Legend SalesTerritoryKey , Value - SalesAmount(sum)
+
+
+-------------------------------------------------------------------
+----2 Question
+
+--DimProduct
+--Filter > FinishedGoodFlag > True False
+--Sort> EnglishProductName
+
+--merge
+
+--Remove
+--DimEmployeeSalesTerritory
+
+--Expanding table
+--DimEmployeeSalesTerritory
+--EnglishProductSubcategoryName
+
+--Reselling	
